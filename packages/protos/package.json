@@ -6,10 +6,12 @@
   "exports": {
     "./*": "./dist/ts/*.js"
   },
+  "files": [
+    "dist/ts"
+  ],
   "scripts": {
     "prebuild": "rimraf dist/ts && mkdirp dist/ts",
     "build": "./build.sh && tsc",
-    "postbuild": "cp package.json ./dist/ts",
     "test": "echo \"Error: no test specified\" && exit 1"
   },
   "keywords": [],
