@@ -23,8 +23,42 @@ services:
     environment:
       - KAFKA_NODE_ID=1
       - KAFKA_PROCESS_ROLES=broker,controller
-      - KAFKA_LISTENERS=PLAINTEXT://:9092,CONTROLLER://:9093
-      - KAFKA_ADVERTISED_LISTENERS=PLAINTEXT://localhost:9092
+      # PLAINTEXT (localhost:9092) is for clients on the host, INTERNAL (kafka:29092) for other containers
+      - KAFKA_LISTENERS=PLAINTEXT://:9092,INTERNAL://:29092,CONTROLLER://:9093
+      - KAFKA_ADVERTISED_LISTENERS=PLAINTEXT://localhost:9092,INTERNAL://kafka:29092
+      - KAFKA_LISTENER_SECURITY_PROTOCOL_MAP=PLAINTEXT:PLAINTEXT,INTERNAL:PLAINTEXT,CONTROLLER:PLAINTEXT
+      - KAFKA_INTER_BROKER_LISTENER_NAME=INTERNAL
       - KAFKA_CONTROLLER_LISTENER_NAMES=CONTROLLER
       - KAFKA_CONTROLLER_QUORUM_VOTERS=1@kafka:9093
       - KAFKA_OFFSETS_TOPIC_REPLICATION_FACTOR=1
+    healthcheck:
+      test: ["CMD-SHELL", "/opt/kafka/bin/kafka-broker-api-versions.sh --bootstrap-server localhost:9092 > /dev/null 2>&1"]
+      interval: 10s
+      timeout: 10s
+      retries: 10
+  # One-off: create the Kafka topics (see scripts/create-kafka-topics.sh)
+  kafka_init:
+    image: apache/kafka:4.1.1
+    entrypoint: ["/bin/sh", "/scripts/create-kafka-topics.sh"]
+    volumes:
+      - ./scripts:/scripts:ro
+    depends_on:
+      kafka:
+        condition: service_healthy
+  product_service:
+    build: ./services/product-service
+    ports:
+      - 50051:50051
+    environment:
+      - POSTGRES_HOST=products_db
+      - POSTGRES_DB=products_db
+      - POSTGRES_USER=postgres
+      - POSTGRES_PASSWORD=postgres
+      - KAFKA_BROKERS=kafka:29092
+      - SERVICE_NAME=product-service
+    depends_on:
+      products_db:
+        condition: service_healthy
+      kafka_init:
+        condition: service_completed_successfully
+    restart: on-failure
