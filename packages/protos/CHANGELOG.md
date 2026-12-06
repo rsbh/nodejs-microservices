@@ -1,5 +1,11 @@
 # @rsbh-nodejs-microservices/protos
 
+## 2.2.0
+
+### Minor Changes
+
+- Add ProductEvent to product proto; build as node16 modules targeting es2020
+
 ## 2.1.0
 
 ### Minor Changes
