@@ -21,9 +21,11 @@ jobs:
           registry-url: "https://registry.npmjs.org/"
           scope: "@rsbh-nodejs-microservices"
       - name: Install Protoc
-        uses: arduino/setup-protoc@master
+        uses: arduino/setup-protoc@v3.0.0
         with:
           version: "3.x"
+          # Authenticated GitHub API calls avoid "API rate limit exceeded" on shared runner IPs
+          repo-token: ${{ secrets.GITHUB_TOKEN }}
       - name: Install and Build Packages
         run: |
           cd packages/protos
