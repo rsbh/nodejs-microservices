@@ -1,6 +1,6 @@
 {
   "name": "@rsbh-nodejs-microservices/product-service",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "description": "",
   "main": "index.js",
   "type": "module",
@@ -21,7 +21,7 @@
   "dependencies": {
     "@grpc/grpc-js": "^1.8.13",
     "@platformatic/kafka": "^1.30.0",
-    "@rsbh-nodejs-microservices/protos": "2.1",
+    "@rsbh-nodejs-microservices/protos": "2.2.0",
     "pg": "^8.10.0",
     "reflect-metadata": "^0.1.13",
     "typeorm": "^0.3.12",
