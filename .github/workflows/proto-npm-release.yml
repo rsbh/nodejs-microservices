@@ -29,7 +29,8 @@ jobs:
           cd packages/protos
           npm install
           npm run build
-      - name: Publish packages
+      # Staged: the version waits on npmjs.com until a maintainer approves it with 2FA.
+      - name: Stage package for publishing
         run: |
           cd packages/protos
-          npm publish --access public
+          npm stage publish . --access public
