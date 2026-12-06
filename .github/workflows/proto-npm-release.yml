@@ -28,7 +28,7 @@ jobs:
           npm run build
       - name: Publish packages
         run: |
-          cd packages/protos/dist/ts
+          cd packages/protos
           npm publish --access public
         env:
           NODE_AUTH_TOKEN: ${{ secrets.NODE_AUTH_TOKEN }}
