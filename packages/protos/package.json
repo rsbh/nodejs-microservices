@@ -14,6 +14,11 @@
     "build": "./build.sh && tsc",
     "test": "echo \"Error: no test specified\" && exit 1"
   },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/rsbh/nodejs-microservices.git",
+    "directory": "packages/protos"
+  },
   "keywords": [],
   "author": "",
   "license": "ISC",
